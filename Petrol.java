@@ -1,7 +1,5 @@
 package com.practice.collection;
 
-import java.util.Scanner;
-
 public class Petrol implements Fuel {
 	
     private double price;
@@ -29,9 +27,8 @@ public class Petrol implements Fuel {
     }
 
     public void accept() {
-    	Scanner sc=new Scanner(System.in);
         System.out.println("Enter Petrol Price Per Litre:");
-        setPrice(sc.nextDouble());
+        setPrice(Car.sc.nextDouble());
     }
 
     public void show() {

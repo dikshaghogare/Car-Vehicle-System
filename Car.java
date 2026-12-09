@@ -218,28 +218,172 @@ public class Car extends Vehicle implements Comparable<Car> {
 	}
 
 	public static void showCar() {
+		Collections.sort(Car_List);
 		Iterator<Car> itr = Car_List.iterator();
 		while (itr.hasNext()) {
 			System.out.println("\nCar Details:");
 			itr.next().show();
 		}
-
 	}
 
-	public static void sortCar() {
+	public static void sortCarAscending() {
 		Collections.sort(Car_List);
+		showCar();
+	}
+
+	public static void sortCarDescending() {
+		Collections.sort(Car_List, Collections.reverseOrder());
+		showCar();
 	}
 
 	@Override
 	public int compareTo(Car o) {
 		// TODO Auto-generated method stub
 		if (this.getVehiclePrice() > o.getVehiclePrice()) {
-			return -1;
-		} else if (this.getVehiclePrice() < o.getVehiclePrice()) {
 			return 1;
+		} else if (this.getVehiclePrice() < o.getVehiclePrice()) {
+			return -1;
 		} else {
 			return 0;
 		}
 	}
 
+	public static double printTotalCarPrice() {
+		Iterator<Car> itr = Car_List.iterator();
+		double total = 0;
+		while (itr.hasNext()) {
+			Car c = itr.next();
+			total = total + c.getVehiclePrice();
+		}
+		return total;
+	}
+
+	public static int countCars() {
+		Iterator<Car> itr = Car_List.iterator();
+		int count = 0;
+		while (itr.hasNext()) {
+			itr.next();
+			count++;
+		}
+		return count;
+	}
+
+	public static double printAverageCarPrice() {
+		if (countCars() == 0) {
+			return 0;
+		} else {
+			double avg = Car.printTotalCarPrice() / Car.countCars();
+			return avg;
+		}
+
+	}
+
+	public static double printMaxCarPrice() {
+		if (Car_List.isEmpty()) {
+			return 0;
+		}
+		Iterator<Car> itr = Car_List.iterator();
+		double max = itr.next().getVehiclePrice();
+		while (itr.hasNext()) {
+			Car c = itr.next();
+			if (max < c.getVehiclePrice()) {
+				max = c.getVehiclePrice();
+			}
+		}
+		return max;
+	}
+
+	public static double printMinCarPrice() {
+		if (Car_List.isEmpty()) {
+			return 0;
+		}
+		Iterator<Car> itr = Car_List.iterator();
+		double min = itr.next().getVehiclePrice();
+		while (itr.hasNext()) {
+			Car c = itr.next();
+			if (min > c.getVehiclePrice()) {
+				min = c.getVehiclePrice();
+			}
+		}
+		return min;
+	}
+
+	public static void printFuelCars(String fuel) {
+		Iterator<Car> itr = Car_List.iterator();
+		while (itr.hasNext()) {
+			Car c = itr.next();
+			if (c.getFuel() != null && c.getFuel().fuelName().equalsIgnoreCase(fuel)) {
+				c.show();
+			}
+		}
+	}
+	
+	
+	public static void streamAllCars() {
+	    Car_List.stream()
+	            .forEach(c -> System.out.println(c));
+	}
+
+	public static void streamTotalPrice() {
+	    double total = Car_List.stream()
+	            .mapToDouble(c -> c.getVehiclePrice())
+	            .sum();
+
+	    System.out.println("Total Price: " + total);
+	}
+
+	public static void streamAveragePrice() {
+	    double avg = Car_List.stream()
+	            .mapToDouble(c -> c.getVehiclePrice())
+	            .average()
+	            .orElse(0);
+
+	    System.out.println("Average Price: " + avg);
+	}
+
+	public static void streamCountCars() {
+	    long count = Car_List.stream()
+	            .count();
+
+	    System.out.println("Total Cars: " + count);
+	}
+
+	public static void streamMaxPrice() {
+	    double max = Car_List.stream()
+	            .mapToDouble(c -> c.getVehiclePrice())
+	            .max()
+	            .orElse(0);
+
+	    System.out.println("Maximum Price: " + max);
+	}
+
+	public static void streamMinPrice() {
+	    double min = Car_List.stream()
+	            .mapToDouble(c -> c.getVehiclePrice())
+	            .min()
+	            .orElse(0);
+
+	    System.out.println("Minimum Price: " + min);
+	}
+
+	public static void streamFuelCars(String fuel) {
+	    Car_List.stream()
+	            .filter(c -> c.getFuel() != null &&
+	                    c.getFuel().fuelName().equalsIgnoreCase(fuel))
+	            .forEach(c -> System.out.println(c));
+	}
+
+	public static void streamSortAscending() {
+	    Car_List.stream()
+	            .sorted((c1, c2) -> Double.compare(
+	                    c1.getVehiclePrice(), c2.getVehiclePrice()))
+	            .forEach(c -> System.out.println(c));
+	}
+
+	public static void streamSortDescending() {
+	    Car_List.stream()
+	            .sorted((c1, c2) -> Double.compare(
+	                    c2.getVehiclePrice(), c1.getVehiclePrice()))
+	            .forEach(c -> System.out.println(c));
+	}
 }

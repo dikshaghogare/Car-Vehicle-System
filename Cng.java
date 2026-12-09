@@ -1,7 +1,5 @@
 package com.practice.collection;
 
-import java.util.Scanner;
-
 public class Cng implements Fuel {
 
     private double price;
@@ -29,9 +27,8 @@ public class Cng implements Fuel {
     }
 
     public void accept() {
-    	Scanner sc=new Scanner(System.in);
         System.out.println("Enter CNG Price Per Kg:");
-        setPrice(sc.nextDouble());
+        setPrice(Car.sc.nextDouble());
     }
 
     public void show() {

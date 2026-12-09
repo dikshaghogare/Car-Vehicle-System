@@ -1,7 +1,4 @@
-
 package com.practice.collection;
-
-import java.util.Scanner;
 
 public class Diesel implements Fuel {
 
@@ -30,9 +27,8 @@ public class Diesel implements Fuel {
     }
 
     public void accept() {
-    	Scanner sc=new Scanner(System.in);
         System.out.println("Enter Diesel Price Per Litre:");
-        setPrice(sc.nextDouble());
+        setPrice(Car.sc.nextDouble());
     }
 
     public void show() {
