@@ -18,7 +18,7 @@ The project contains the following 7 Java files:
 2. **Car.java** – Handles car details and performs various operations.
 3. **Cng.java** – CNG fuel class.
 4. **Diesel.java** – Diesel fuel class.
-5. **Fuel.java** – Abstract fuel-related class.
+5. **Fuel.java** – Fuel Interface.
 6. **Petrol.java** – Petrol fuel class.
 7. **Vehicle.java** – Base vehicle class.
 
